@@ -1,0 +1,85 @@
+# =============================================================================
+# Doxyfile — PSR2102 Exercice 2 : Chat Client/Serveur GTK+
+# =============================================================================
+# Configuration minimale et claire pour générer la documentation HTML
+# des deux fichiers source serveur.c et client_gtk.c.
+#
+# Génération : depuis la racine du projet, lancer
+#   make docs
+# ou bien
+#   doxygen docs/Doxyfile
+# =============================================================================
+
+# --- Identification du projet ------------------------------------------------
+PROJECT_NAME           = "PSR2102 — Chat Client/Serveur GTK+"
+PROJECT_NUMBER         = "2.0 FINAL"
+PROJECT_BRIEF          = "Exercice 2 — UVCI M1 CIO&BC · Avril 2026"
+OUTPUT_DIRECTORY       = .
+OUTPUT_LANGUAGE        = French
+
+# --- Sources -----------------------------------------------------------------
+INPUT                  = ../src
+FILE_PATTERNS          = *.c *.h
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */build/* */docs/*
+
+# --- Extraction --------------------------------------------------------------
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = YES
+SHOW_INCLUDE_FILES     = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+STRIP_CODE_COMMENTS    = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+# --- Format des warnings -----------------------------------------------------
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+
+# --- Sortie HTML uniquement (pas de LaTeX/PDF) ------------------------------
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_FILE_EXTENSION    = .html
+HTML_COLORSTYLE_HUE    = 145    # Vert UVCI
+HTML_COLORSTYLE_SAT    = 100
+HTML_COLORSTYLE_GAMMA  = 80
+HTML_DYNAMIC_SECTIONS  = YES
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = NO
+
+GENERATE_LATEX         = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO
+GENERATE_XML           = NO
+
+# --- Diagrammes (nécessite Graphviz/dot) ------------------------------------
+HAVE_DOT               = YES
+DOT_NUM_THREADS        = 2
+CLASS_DIAGRAMS         = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+DOT_GRAPH_MAX_NODES    = 50
+MAX_DOT_GRAPH_DEPTH    = 0
+
+# --- Préprocesseur (pour gérer les macros GTK+/POSIX) -----------------------
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = NO
+PREDEFINED             = _POSIX_C_SOURCE=200809L
+
+# --- Apparence ---------------------------------------------------------------
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+MULTILINE_CPP_IS_BRIEF = NO
+TAB_SIZE               = 4
+ALIASES                =
+
+# --- Tri ---------------------------------------------------------------------
+SORT_MEMBER_DOCS       = NO
+SORT_BRIEF_DOCS        = NO
+SORT_BY_SCOPE_NAME     = NO

@@ -1,0 +1,52 @@
+# =============================================================================
+# docker-compose.yml — PSR2102 Exercice 2
+# =============================================================================
+# Usage :
+#   cd Exercice\ II
+#   docker compose -f docker/docker-compose.yml up -d dev
+#   docker compose -f docker/docker-compose.yml exec dev bash
+#
+# Pour la GUI sur macOS, lancer XQuartz au préalable :
+#   open -a XQuartz
+#   xhost + 127.0.0.1
+# =============================================================================
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # dev : conteneur de développement complet (build + tests + GUI)
+  # ---------------------------------------------------------------------------
+  dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: psr2102-ex2:latest
+    container_name: psr2102-ex2-dev
+    hostname: psr2102-dev
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace:rw
+    environment:
+      - DISPLAY=host.docker.internal:0
+      - NO_AT_BRIDGE=1
+    network_mode: bridge
+    ports:
+      - "9090:9090"   # Expose le port serveur sur l'hôte (optionnel)
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+  # ---------------------------------------------------------------------------
+  # serveur : exécution autonome du serveur de chat (sans GUI)
+  # ---------------------------------------------------------------------------
+  serveur:
+    image: psr2102-ex2:latest
+    container_name: psr2102-ex2-serveur
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace:rw
+    ports:
+      - "9090:9090"
+    command: ./build/serveur
+    depends_on:
+      - dev

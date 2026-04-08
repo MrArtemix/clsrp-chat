@@ -1,0 +1,44 @@
+# ==============================================================================
+# .gitignore — PSR2102 Exercice 2 (Chat Client/Serveur GTK+)
+# ==============================================================================
+
+# --- Binaires de build ---
+build/
+*.o
+*.obj
+*.exe
+serveur
+client_gtk
+
+# --- Documentation générée ---
+docs/html/
+docs/latex/
+docs/xml/
+
+# --- Logs et sorties de tests ---
+*.log
+tests/output/
+
+# --- Fichiers système ---
+.DS_Store
+Thumbs.db
+
+# --- Éditeurs ---
+*.swp
+*.swo
+*~
+.idea/
+*.sublime-*
+
+# --- Debug ---
+core
+core.*
+vgcore.*
+*.dSYM/
+
+# --- Archives ---
+*.tar.gz
+*.zip
+
+# Docs
+*.pdf
