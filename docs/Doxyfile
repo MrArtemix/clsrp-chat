@@ -1,5 +1,5 @@
 # =============================================================================
-# Doxyfile — PSR2102 Exercice 2 : Chat Client/Serveur GTK+
+# Doxyfile - PSR2102 Exercice 2 : Chat Client/Serveur GTK+
 # =============================================================================
 # Configuration minimale et claire pour générer la documentation HTML
 # des deux fichiers source serveur.c et client_gtk.c.
@@ -11,17 +11,30 @@
 # =============================================================================
 
 # --- Identification du projet ------------------------------------------------
-PROJECT_NAME           = "PSR2102 — Chat Client/Serveur GTK+"
+PROJECT_NAME           = "PSR2102 - Chat Client/Serveur GTK+"
 PROJECT_NUMBER         = "2.0 FINAL"
-PROJECT_BRIEF          = "Exercice 2 — UVCI M1 CIO&BC · Avril 2026"
+PROJECT_BRIEF          = "Exercice 2, UVCI M1 CIO&BC, Avril 2026"
 OUTPUT_DIRECTORY       = .
 OUTPUT_LANGUAGE        = French
 
 # --- Sources -----------------------------------------------------------------
-INPUT                  = ../src
-FILE_PATTERNS          = *.c *.h
+# INPUT inclut les sources C ET mainpage.md (page d'accueil dédiée à Doxygen).
+INPUT                  = ../src ./mainpage.md
+FILE_PATTERNS          = *.c *.h *.md
 RECURSIVE              = YES
-EXCLUDE_PATTERNS       = */build/* */docs/*
+EXCLUDE_PATTERNS       = */build/* */docs/html/* */docs/latex/*
+
+# Utilise mainpage.md comme page d'accueil (\mainpage implicite).
+USE_MDFILE_AS_MAINPAGE = ./mainpage.md
+
+# Support markdown complet (tables, listes, liens, code fences).
+MARKDOWN_SUPPORT       = YES
+TOC_INCLUDE_HEADINGS   = 4
+AUTOLINK_SUPPORT       = YES
+
+# Chemin de recherche pour les images référencées en markdown.
+# `.` = dossier docs/, où se trouvent screenshot.png et screenshot_empty.png.
+IMAGE_PATH             = .
 
 # --- Extraction --------------------------------------------------------------
 EXTRACT_ALL            = YES

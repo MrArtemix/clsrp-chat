@@ -1,7 +1,7 @@
 # =============================================================================
-# Dockerfile — PSR2102 Exercice 2 : Chat Client/Serveur GTK+
+# Dockerfile - PSR2102 Exercice 2 : Chat Client/Serveur GTK+
 # =============================================================================
-# Image cible  : Ubuntu 22.04 LTS (conformité CDC §13.1 — prérequis)
+# Image cible  : Ubuntu 22.04 LTS (conformité CDC §13.1 - prérequis)
 # Contient    : gcc, make, libgtk2.0-dev, netcat, procps, valgrind, gdb
 # Usage local :
 #   docker build -f docker/Dockerfile -t psr2102-ex2 .
@@ -11,7 +11,7 @@
 FROM ubuntu:22.04
 
 LABEL maintainer="Étudiant M1 CIO&BC <etudiant@uvci.edu.ci>"
-LABEL project="PSR2102 — Chat Client/Serveur GTK+"
+LABEL project="PSR2102 - Chat Client/Serveur GTK+"
 LABEL version="2.0"
 
 # --- Variables d'environnement -----------------------------------------------

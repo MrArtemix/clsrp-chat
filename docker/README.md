@@ -1,4 +1,4 @@
-# Docker — PSR2102 Exercice 2
+# Docker - PSR2102 Exercice 2
 
 Conteneurisation Ubuntu 22.04 LTS pour développement et test conformes au CDC.
 
@@ -35,7 +35,7 @@ Le client GTK+ nécessite un serveur X11 sur l'hôte. Sur macOS :
 brew install --cask xquartz
 ```
 
-Puis dans **XQuartz → Preferences → Security**, cocher :
+Puis dans **XQuartz -> Preferences -> Security**, cocher :
 - ✅ « Authenticate connections »
 - ✅ « Allow connections from network clients »
 
@@ -48,7 +48,7 @@ open -a XQuartz
 xhost + 127.0.0.1
 ```
 
-Puis lancer le conteneur — la fenêtre GTK+ devrait s'afficher via XQuartz.
+Puis lancer le conteneur - la fenêtre GTK+ devrait s'afficher via XQuartz.
 
 ## 4. Test du serveur seul (sans GUI)
 

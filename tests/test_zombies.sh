@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================================
-# tests/test_zombies.sh — Vérification 0 zombie après déconnexion (CDC T-07)
+# tests/test_zombies.sh - Vérification 0 zombie après déconnexion (CDC T-07)
 # =============================================================================
-# Conformité : CDC §2.4 (DC-12) — sigaction(SIGCHLD) + waitpid(WNOHANG)
+# Conformité : CDC §2.4 (DC-12) - sigaction(SIGCHLD) + waitpid(WNOHANG)
 # Cible BNF-02 : 0 processus zombie après déconnexion client
 # =============================================================================
 
@@ -26,11 +26,16 @@ if [[ ! -x "$SRV_BIN" ]]; then
 fi
 
 # --- Démarre le serveur -----------------------------------------------------
-pkill -f "$SRV_BIN" 2>/dev/null || true
-sleep 0.2
+pkill -9 -f "$SRV_BIN" 2>/dev/null || true
+sleep 0.5
 "$SRV_BIN" > /tmp/psr2102_test_zombies_srv.log 2>&1 &
 SRV_PID=$!
-sleep 0.4
+
+# Attente active de la disponibilité effective du port.
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    if nc -z "$HOST" "$PORT" 2>/dev/null; then break; fi
+    sleep 0.1
+done
 
 cleanup() {
     kill "$SRV_PID" 2>/dev/null || true
@@ -60,10 +65,10 @@ ZOMBIE_COUNT=$(ps -o pid,ppid,stat,command -ax 2>/dev/null | \
 printf "  Processus zombies détectés : ${YELLOW}%s${RESET}\n" "$ZOMBIE_COUNT"
 
 if [[ "$ZOMBIE_COUNT" == "0" ]]; then
-    printf "${GREEN}[OK]${RESET} Conformité DC-12 — 0 zombie après %d déconnexions.\n" "$N_CLIENTS"
+    printf "${GREEN}[OK]${RESET} Conformité DC-12 - 0 zombie après %d déconnexions.\n" "$N_CLIENTS"
     exit 0
 else
-    printf "${RED}[ECHEC]${RESET} %s zombie(s) détecté(s) — DC-12 violé.\n" "$ZOMBIE_COUNT"
+    printf "${RED}[ECHEC]${RESET} %s zombie(s) détecté(s) - DC-12 violé.\n" "$ZOMBIE_COUNT"
     ps -o pid,ppid,stat,command -ax | awk -v ppid="$SRV_PID" '$2 == ppid && $3 ~ /Z/'
     exit 1
 fi

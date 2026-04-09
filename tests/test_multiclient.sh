@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # =============================================================================
-# tests/test_multiclient.sh — Test multi-client simultané (CDC T-08)
+# tests/test_multiclient.sh - Test multi-client simultané (CDC T-08)
 # =============================================================================
-# Conformité : DC-11 — fork() par connexion, parallélisme N clients
+# Conformité : DC-11 - fork() par connexion, parallélisme N clients
 # =============================================================================
 
 set -u
@@ -23,11 +23,16 @@ if [[ ! -x "$SRV_BIN" ]]; then
     exit 1
 fi
 
-pkill -f "$SRV_BIN" 2>/dev/null || true
-sleep 0.2
+pkill -9 -f "$SRV_BIN" 2>/dev/null || true
+sleep 0.5
 "$SRV_BIN" > /tmp/psr2102_test_mc_srv.log 2>&1 &
 SRV_PID=$!
-sleep 0.4
+
+# Attente active de la disponibilité effective du port.
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    if nc -z "$HOST" "$PORT" 2>/dev/null; then break; fi
+    sleep 0.1
+done
 
 cleanup() {
     kill "$SRV_PID" 2>/dev/null || true

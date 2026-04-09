@@ -1,6 +1,6 @@
 /**
  * @file    serveur.c
- * @brief   Serveur TCP parallèle de chat — PSR2102 Exercice 2.
+ * @brief   Serveur TCP parallèle de chat - PSR2102 Exercice 2.
  *
  * @details
  * Ce fichier implémente le **serveur** du système de chat client/serveur
@@ -38,9 +38,9 @@
  *   < Je vais bien DIEU fait grâce
  * @endcode
  *
- * @author  Étudiant M1 CIO&BC — UVCI
+ * @author  Étudiant M1 CIO&BC - UVCI
  * @date    Avril 2026
- * @version 2.0 — FINAL
+ * @version 2.0 - FINAL
  * @see     CDC_Exercice2_Chat_ClientServeur_GTK.pdf
  * @see     PSR2102_27_Diagrammes.pdf (Fig. 5, Fig. C, Fig. E)
  */
@@ -147,7 +147,7 @@ static const char REPONSE_DEFAUT[] = "Je n'ai pas compris votre question.";
 static const char MOT_CLE_FIN[] = "Aurevoir";
 
 /* ============================================================================
- * Prototypes (déclarations forward — § 8.1 du CDC)
+ * Prototypes (déclarations forward - § 8.1 du CDC)
  * ========================================================================= */
 static void sigchld_handler(int sig);
 static void traiter_client(int sock_service);
@@ -157,7 +157,7 @@ static void traiter_client(int sock_service);
  * ========================================================================= */
 
 /**
- * @brief   Gestionnaire du signal SIGCHLD — réaper anti-zombie (DC-12).
+ * @brief   Gestionnaire du signal SIGCHLD - réaper anti-zombie (DC-12).
  *
  * @param[in] sig  Numéro de signal (toujours SIGCHLD ici, paramètre ignoré).
  *
@@ -179,12 +179,12 @@ static void traiter_client(int sock_service);
  *          appels système autorisés dans un contexte de signal (waitpid OK,
  *          printf interdit). Le `(void)sig` évite un warning -Wunused-parameter.
  *
- * @see CDC §7.3 — Algorithme SIGCHLD Handler
- * @see CDC §2.4 — Risque « Processus zombies »
+ * @see CDC §7.3 - Algorithme SIGCHLD Handler
+ * @see CDC §2.4 - Risque « Processus zombies »
  */
 static void sigchld_handler(int sig)
 {
-    (void)sig;  /* Paramètre non utilisé — évite warning -Wunused-parameter. */
+    (void)sig;  /* Paramètre non utilisé - évite warning -Wunused-parameter. */
 
     /* Récolte non bloquante de TOUS les fils terminés disponibles.
      * Conserver errno pour ne pas perturber le code interrompu. */
@@ -210,23 +210,23 @@ static void sigchld_handler(int sig)
  * @details
  * Boucle de service Q/R newline-delimited (DC-14) :
  *  1. `read()` bloquant sur `sock_service` (le noyau réveille le fils
- *     dès qu'un message arrive — pas de busy-wait, écoconception §6).
+ *     dès qu'un message arrive - pas de busy-wait, écoconception §6).
  *  2. **Assainissement du buffer** (CDC §2.4 risque corruption) :
  *      - `buf[n] = '\0'` : null-termine la chaîne C.
  *      - `buf[strcspn(buf,"\n")] = '\0'` : supprime le retour à la ligne
  *        ajouté par `netcat` (sinon `strstr` échoue sur les clés sans \n).
  *  3. **Routage Q/R** (DC-15) : itération sur `table_qr[]`, premier match
- *     `strstr()` retient la réponse. Sinon → `REPONSE_DEFAUT`.
+ *     `strstr()` retient la réponse. Sinon -> `REPONSE_DEFAUT`.
  *  4. `write()` de la réponse vers le client.
- *  5. Si le message contenait « Aurevoir » → sortie de la boucle (fin
+ *  5. Si le message contenait « Aurevoir » -> sortie de la boucle (fin
  *     gracieuse de session).
  *
  * @note Le processus fils ne contient PAS de boucle persistante après
  *       sortie : `exit(0)` immédiat (écoconception §6, processus à durée
  *       de vie minimale, CPU libéré dès la réponse).
  *
- * @see CDC §7.2 — Algorithme traiter_client()
- * @see CDC §4.2 — Détail fonctionnel
+ * @see CDC §7.2 - Algorithme traiter_client()
+ * @see CDC §4.2 - Détail fonctionnel
  * @see Diagramme Fig. C (PSR2102_27_Diagrammes.pdf)
  */
 static void traiter_client(int sock_service)
@@ -275,7 +275,7 @@ static void traiter_client(int sock_service)
         printf("[fils %d] envoi : \"%s\"\n", (int)getpid(), reponse);
         fflush(stdout);
 
-        /* --- 5) Détection « Aurevoir » → fin gracieuse de session ---- */
+        /* --- 5) Détection « Aurevoir » -> fin gracieuse de session ---- */
         if (strstr(buf, MOT_CLE_FIN) != NULL) {
             break;
         }
@@ -283,44 +283,44 @@ static void traiter_client(int sock_service)
 
     /* Fermeture propre de la socket service (BNF) puis sortie immédiate. */
     close(sock_service);
-    printf("[fils %d] session terminée — exit(0)\n", (int)getpid());
+    printf("[fils %d] session terminée - exit(0)\n", (int)getpid());
     fflush(stdout);
     exit(EXIT_SUCCESS);
 }
 
 /**
- * @brief   Point d'entrée du serveur — boucle principale du processus père.
+ * @brief   Point d'entrée du serveur - boucle principale du processus père.
  *
  * @return  EXIT_SUCCESS en cas de fermeture propre, EXIT_FAILURE sur erreur fatale.
  *
  * @details
  * Séquence d'initialisation (CDC §7.1) :
- *  1. `socket(AF_INET, SOCK_STREAM, 0)` — création socket TCP IPv4 (DC-13).
- *  2. `setsockopt(SO_REUSEADDR=1)` AVANT `bind()` — évite EADDRINUSE (BNF-14).
- *  3. `bind(INADDR_ANY:9090)` — attache la socket au port 9090 sur toutes
+ *  1. `socket(AF_INET, SOCK_STREAM, 0)` - création socket TCP IPv4 (DC-13).
+ *  2. `setsockopt(SO_REUSEADDR=1)` AVANT `bind()` - évite EADDRINUSE (BNF-14).
+ *  3. `bind(INADDR_ANY:9090)` - attache la socket au port 9090 sur toutes
  *     les interfaces (incl. 127.0.0.1).
- *  4. `listen(BACKLOG=10)` — passe en mode passif/écoute.
- *  5. `sigaction(SIGCHLD, handler, SA_RESTART)` — installe le réaper
+ *  4. `listen(BACKLOG=10)` - passe en mode passif/écoute.
+ *  5. `sigaction(SIGCHLD, handler, SA_RESTART)` - installe le réaper
  *     anti-zombie (DC-12) avec SA_RESTART pour que `accept()` reprenne
  *     automatiquement après l'interruption par SIGCHLD.
  *
  * Boucle infinie d'acceptation :
- *  - `accept()` bloquant — 0% CPU au repos (écoconception §6).
- *  - Si `accept() < 0` et `errno == EINTR` (rare grâce à SA_RESTART) → retry.
+ *  - `accept()` bloquant - 0% CPU au repos (écoconception §6).
+ *  - Si `accept() < 0` et `errno == EINTR` (rare grâce à SA_RESTART) -> retry.
  *  - `fork()` (DC-11) :
- *      * **Père** : `close(sock_service)` (BNF-12 — critique pour éviter
- *                   une fuite de descripteur de fichier) → retour à `accept()`.
- *      * **Fils** : `close(sock_ecoute)` (BNF-13 — sinon le `accept()` du
- *                   père ne fonctionnerait plus) → `traiter_client()` →
+ *      * **Père** : `close(sock_service)` (BNF-12 - critique pour éviter
+ *                   une fuite de descripteur de fichier) -> retour à `accept()`.
+ *      * **Fils** : `close(sock_ecoute)` (BNF-13 - sinon le `accept()` du
+ *                   père ne fonctionnerait plus) -> `traiter_client()` ->
  *                   `exit(0)` qui déclenche SIGCHLD vers le père.
  *
  * @note Le serveur tourne « pour toujours » jusqu'à interruption externe
  *       (SIGINT/Ctrl+C). Aucune fermeture explicite de `sock_ecoute` n'est
- *       prévue dans la boucle normale — c'est le rôle de l'OS au moment
+ *       prévue dans la boucle normale - c'est le rôle de l'OS au moment
  *       de la terminaison du processus.
  *
- * @see CDC §7.1 — Boucle principale serveur
- * @see CDC §3.2 — Architecture système globale
+ * @see CDC §7.1 - Boucle principale serveur
+ * @see CDC §3.2 - Architecture système globale
  * @see Diagramme Fig. 5 (PSR2102_27_Diagrammes.pdf)
  */
 int main(void)
@@ -334,7 +334,7 @@ int main(void)
     int reuse = 1;                       /* Valeur SO_REUSEADDR (1 = activé).   */
     pid_t pid;                           /* PID retourné par fork().            */
 
-    printf("[serveur] PSR2102 Chat — UVCI · Démarrage…\n");
+    printf("[serveur] PSR2102 Chat (UVCI) : demarrage...\n");
     fflush(stdout);
 
     /* ====================================================================
@@ -347,7 +347,7 @@ int main(void)
     }
 
     /* ====================================================================
-     * 2) SO_REUSEADDR AVANT bind() — évite EADDRINUSE au redémarrage (BNF-14)
+     * 2) SO_REUSEADDR AVANT bind() - évite EADDRINUSE au redémarrage (BNF-14)
      * ================================================================== */
     if (setsockopt(sock_ecoute, SOL_SOCKET, SO_REUSEADDR,
                    &reuse, sizeof(reuse)) < 0) {
@@ -395,7 +395,7 @@ int main(void)
     }
 
     printf("[serveur] En écoute sur 0.0.0.0:%d (BACKLOG=%d)\n", PORT, BACKLOG);
-    printf("[serveur] PID père = %d — En attente de connexions…\n", (int)getpid());
+    printf("[serveur] PID père = %d - En attente de connexions…\n", (int)getpid());
     fflush(stdout);
 
     /* ====================================================================
@@ -444,7 +444,7 @@ int main(void)
         }
     }
 
-    /* Code mort — atteint uniquement si la boucle accept est cassée. */
+    /* Code mort - atteint uniquement si la boucle accept est cassée. */
     close(sock_ecoute);
     return EXIT_SUCCESS;
 }

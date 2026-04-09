@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# tests/test_qr.sh — Test des 4 questions/réponses imposées (CDC T-02..T-06)
+# tests/test_qr.sh - Test des 4 questions/réponses imposées (CDC T-02..T-06)
 # =============================================================================
 # Dépendances : netcat (nc)
 # Usage       : ./tests/test_qr.sh        (depuis la racine du projet)
@@ -37,14 +37,31 @@ start_server() {
         printf "         Lancez d'abord : make serveur\n" >&2
         exit 1
     fi
-    # Nettoyage préventif d'un éventuel serveur résiduel sur le port.
-    pkill -f "$SRV_BIN" 2>/dev/null || true
-    sleep 0.2
+    # Nettoyage préventif : tuer tout serveur résiduel et attendre
+    # la libération complète du port (TIME_WAIT + SO_REUSEADDR).
+    pkill -9 -f "$SRV_BIN" 2>/dev/null || true
+    sleep 0.5
     "$SRV_BIN" > /tmp/psr2102_test_qr_srv.log 2>&1 &
     SRV_PID=$!
-    sleep 0.4
+
+    # Attente active : vérifier que le port répond effectivement.
+    # Jusqu'à 20 tentatives (≈ 2 s) - évite les échecs de premiers nc.
+    local ready=0
+    for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+        if nc -z "$HOST" "$PORT" 2>/dev/null; then
+            ready=1
+            break
+        fi
+        sleep 0.1
+    done
+
+    if [[ $ready -eq 0 ]]; then
+        printf "${RED}[ERREUR]${RESET} Le serveur n'écoute pas sur %s:%s après 2s.\n" "$HOST" "$PORT" >&2
+        cat /tmp/psr2102_test_qr_srv.log >&2
+        exit 1
+    fi
     if ! kill -0 "$SRV_PID" 2>/dev/null; then
-        printf "${RED}[ERREUR]${RESET} Le serveur n'a pas démarré.\n" >&2
+        printf "${RED}[ERREUR]${RESET} Le serveur n'est pas vivant.\n" >&2
         cat /tmp/psr2102_test_qr_srv.log >&2
         exit 1
     fi
@@ -65,12 +82,13 @@ assert_qr() {
     local expected="$3"
 
     local actual
-    # `sleep 0.5` garde nc ouvert assez longtemps pour recevoir la réponse
+    # `sleep 1.0` garde nc ouvert assez longtemps pour recevoir la réponse
     # avant que la fermeture de stdin ne le termine (BSD netcat sur macOS).
-    actual=$( (printf '%s\n' "$question"; sleep 0.5) | nc "$HOST" "$PORT" 2>/dev/null )
+    # Délai conservateur : certaines machines sous charge nécessitent > 500ms.
+    actual=$( (printf '%s\n' "$question"; sleep 1.0) | nc "$HOST" "$PORT" 2>/dev/null )
 
     if [[ "$actual" == *"$expected"* ]]; then
-        printf "  ${GREEN}✓${RESET} %-12s : « %s » → « %s »\n" "$label" "$question" "$expected"
+        printf "  ${GREEN}✓${RESET} %-12s : « %s » -> « %s »\n" "$label" "$question" "$expected"
         PASS=$((PASS+1))
     else
         printf "  ${RED}✗${RESET} %-12s : attendu «%s», reçu «%s»\n" "$label" "$expected" "$actual"

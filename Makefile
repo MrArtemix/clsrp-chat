@@ -1,10 +1,10 @@
 # =============================================================================
-# Makefile — PSR2102 Exercice 2 : Chat Client/Serveur GTK+
+# Makefile - PSR2102 Exercice 2 : Chat Client/Serveur GTK+
 # =============================================================================
 # Cible        : Ubuntu 20.04/22.04 LTS (linux-gnu) + macOS Homebrew (darwin)
 # Compilateur  : gcc >= 9.3.0 (clang accepté en fallback macOS)
 # Toolkit GUI  : GTK+ 2.0 (libgtk2.0-dev / brew install gtk+)
-# Conformité   : CDC §11.1 — Workflow de compilation
+# Conformité   : CDC §11.1 - Workflow de compilation
 # =============================================================================
 
 # --- Outils ------------------------------------------------------------------
@@ -159,7 +159,7 @@ clean-all: clean
 
 ## Affiche cette aide.
 help:
-	@printf "\n$(COLOR_BLUE)PSR2102 Exercice 2 — Chat Client/Serveur GTK+$(COLOR_RESET)\n"
+	@printf "\n$(COLOR_BLUE)PSR2102 Exercice 2 - Chat Client/Serveur GTK+$(COLOR_RESET)\n"
 	@printf "================================================\n\n"
 	@printf "Cibles disponibles :\n\n"
 	@grep -E '^## ' Makefile | sed 's/## /  /'
